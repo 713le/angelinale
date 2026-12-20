@@ -144,12 +144,13 @@ interface FeaturedProject {
 
 const FEATURED: FeaturedProject[] = [
   {
-    title: "ACCESSLY",
+    title: "ACT: Accessibility Collaboration Tool",
     description: "A shared accessibility audit workspace that helps design and engineering teams find barriers before they reach users.",
-    tags: ["Oct 2026", "Product design", "Accessibility"],
-    image: "/photos/accessly-mockup.webp",
-    href: "/projects/accessly",
-    cursorLabel: "coming soon",
+    tags: ["Oct 2026", "Design for AI", "Accessibility"],
+    image: "/photos/act-mockup.png",
+    href: "https://medium.com/@avl227/act-making-accessibility-audits-more-actionable-c98ed1ca5bcc",
+    external: true,
+    cursorLabel: "read article",
   },
   {
     title: "MATCHA CLOUD",
@@ -229,7 +230,7 @@ function Hero() {
           <button onClick={() => document.getElementById("work")?.scrollIntoView({ behavior: "smooth" })}
             className="mt-7 inline-flex min-h-12 min-w-0 items-center gap-4 border-2 border-foreground bg-accent px-5 text-sm font-bold uppercase tracking-wide text-foreground transition-transform hover:-translate-y-1 hover:text-foreground"
             style={{ cursor: "pointer" }}>
-            Selected work <ArrowDown aria-hidden="true" size={17} />
+            Selected Work <ArrowDown aria-hidden="true" size={17} />
           </button>
         </motion.div>
 
@@ -248,10 +249,10 @@ function Hero() {
           </span>
         </motion.figure>
       </div>
-      <div className="flex items-center justify-between border-t-2 border-foreground pt-3 text-xs font-bold uppercase tracking-[0.12em]">
+      {/* <div className="flex items-center justify-between border-t-2 border-foreground pt-3 text-xs font-bold uppercase tracking-[0.12em]">
         <span>Lehigh University · PA</span>
         <span className="hidden sm:inline">Scroll for selected work ↓</span>
-      </div>
+      </div> */}
     </section>
   )
 }
@@ -424,7 +425,7 @@ function Projects() {
   return (
     <section id="work" className="border-t-2 px-5 py-20 sm:px-8 md:px-12 md:py-28" style={{ borderColor: FG }}>
       <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end md:mb-20">
-        <Title>Selected work</Title>
+        <Title>Work</Title>
         <p className="max-w-xs text-sm font-bold uppercase leading-relaxed text-foreground/65">Product thinking, visual systems, and experiments built around real people.</p>
       </div>
       <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 md:gap-y-16">
