@@ -5,6 +5,7 @@ import { Link } from "react-router"
 import { useInView } from "../hooks"
 import { BG, FG, AC, BDRC, MUTED, MONO } from "../constants"
 import Footer from "../components/Footer"
+import HeroMosaic, { GreenMosaicBand } from "../components/HeroMosaic"
 
 // // Use root `/photos/` thumbnail for MenuLens to match other pages
 // const MENULENS_THUMB = '/photos/menulens-mockup-2.webp'
@@ -216,38 +217,20 @@ const TECH_COLS = [
 
 function Hero() {
   return (
-    <section id="home" className="relative flex min-h-[86svh] flex-col justify-end gap-8 overflow-hidden px-5 pb-7 pt-24 sm:px-8 md:px-12 md:pb-10">
-      <div className="grid items-end gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
-        <motion.div className="relative z-10 order-2 lg:order-1"
+    <section id="home" className="hero-mosaic-section relative isolate min-h-[104svh] overflow-hidden">
+      <HeroMosaic />
+      <div className="relative z-10 flex min-h-[104svh] items-center justify-center px-5 pt-20 text-center sm:px-8 md:px-12">
+        <motion.div className="relative z-10 mx-auto w-full max-w-[760px]"
           initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>
-          <h1 className="mb-4 whitespace-nowrap text-[2.3rem] font-extrabold uppercase leading-[0.84] min-[360px]:text-[2.55rem] sm:text-[4rem] lg:text-[4.5rem] xl:text-[5.7rem] 2xl:text-[7rem]"
+          <h1 className="mx-auto mb-4 whitespace-nowrap text-[2.3rem] font-extrabold uppercase leading-[0.84] min-[360px]:text-[2.55rem] sm:text-[4rem] lg:text-[4.25rem] xl:text-[5.25rem] 2xl:text-[6.25rem]"
             style={{ fontFamily: MONO, color: FG }}>
             Angelina Le
           </h1>
-          <p className="max-w-xl text-lg leading-relaxed md:text-xl">
-            Design-minded and code-fluent. I turn complex ideas into clear, accessible digital experiences.
+          <p className="mx-auto max-w-[760px] text-xl leading-[1.12] sm:text-2xl md:text-[1.75rem]">
+            <span className="block">Making digital experiences</span>
+            <span className="block">thoughtful and accessible.</span>
           </p>
-          <button onClick={() => document.getElementById("work")?.scrollIntoView({ behavior: "smooth" })}
-            className="mt-7 inline-flex min-h-12 min-w-0 items-center gap-4 border-2 border-foreground bg-accent px-5 text-sm font-bold uppercase tracking-wide text-foreground transition-transform hover:-translate-y-1 hover:text-foreground"
-            style={{ cursor: "pointer" }}>
-            Selected Work <ArrowDown aria-hidden="true" size={17} />
-          </button>
         </motion.div>
-
-        <motion.figure className="relative order-1 m-0 lg:order-2"
-          initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.18 }}>
-          <div className="overflow-hidden border-2 border-foreground bg-[#efe7db]">
-            <img src="/photos/hero-bunnies.png" alt="3 green hand-drawn bunny doodles"
-              className="aspect-[16/10] w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]" />
-          </div>
-          <figcaption className="mt-3 flex items-start justify-between gap-4 border-t border-foreground pt-2 text-xs uppercase">
-            {/* <span>Design at the intersection of people and technology</span> */}
-            {/* <span className="shrink-0 font-bold">01 / 04</span> */}
-          </figcaption>
-          <span className="absolute -right-2 -top-3 bg-accent px-3 py-1 text-[0.65rem] font-bold uppercase tracking-widest md:-right-4 md:top-5">
-            Portfolio 2026
-          </span>
-        </motion.figure>
       </div>
       {/* <div className="flex items-center justify-between border-t-2 border-foreground pt-3 text-xs font-bold uppercase tracking-[0.12em]">
         <span>Lehigh University · PA</span>
@@ -441,7 +424,9 @@ function Projects() {
 function About() {
   const { ref, vis } = useInView()
   return (
-    <section id="about" className="border-t-2 px-5 py-20 text-background sm:px-8 md:px-12 md:py-28" style={{ borderColor: FG, background: FG, color: BG }}>
+    <section id="about" className="relative px-5 py-[calc(5rem+88px)] text-background sm:px-8 md:px-12 md:py-[calc(7rem+88px)]" style={{ background: FG, color: BG }}>
+      <GreenMosaicBand position="top" />
+      <GreenMosaicBand position="bottom" />
       <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end md:mb-20">
         <Title color={BG}>In brief</Title>
         <p className="text-sm font-bold uppercase tracking-[0.12em]" style={{ color: "color-mix(in srgb, var(--background) 100%, transparent)" }}>About Me</p>
@@ -612,7 +597,6 @@ export default function Home() {
       <Projects />
       <About />
       <Experience />
-      <img src="/photos/lehigh.jpg" alt="Aerial view of Lehigh University" loading="lazy" className="block h-auto w-full" />
       <Footer />
     </>
   )

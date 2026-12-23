@@ -1,19 +1,43 @@
+import { useEffect, useState } from "react"
 import { useNavigate } from "react-router"
 import { FG, AC, MONO } from "../constants"
+import { BUNNY_POSES } from "./Footer"
 
 export default function Nav({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   const navigate = useNavigate()
+  const [hovered, setHovered] = useState(false)
+  const [frame, setFrame] = useState(0)
+
+  useEffect(() => {
+    if (!hovered) {
+      setFrame(0)
+      return
+    }
+    const interval = window.setInterval(() => {
+      setFrame((current) => (current + 1) % BUNNY_POSES.length)
+    }, 175)
+    return () => window.clearInterval(interval)
+  }, [hovered])
+
+  const pose = BUNNY_POSES[frame]
+
   return (
-    <nav className="fixed top-0 z-[1000] w-full" style={{ fontFamily: MONO, color: FG, background: "rgba(255,253,248,0.96)", backdropFilter: "blur(14px)" }}>
-      <div className="relative flex items-center justify-between gap-3 px-5 py-3 sm:px-8 md:px-12">
+    <nav className="fixed left-3 right-3 top-3 z-[1000] rounded-full border border-foreground/10 sm:left-4 sm:right-4" style={{ fontFamily: MONO, color: FG, background: "rgba(255,253,248,0.72)", backdropFilter: "blur(18px)" }}>
+      <div className="relative flex items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
         <div className="flex-1 min-w-0">
-          <button className="flex flex-col items-start text-left uppercase transition-colors"
+          <button
+            className="flex h-9 items-center text-left"
             style={{ color: FG, cursor: "pointer" }}
-            onClick={() => navigate("/")}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.color = FG }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.color = FG }}>
-            <span className="text-sm font-extrabold tracking-[0.12em]">ANGELINA LE</span>
-            <span className="mt-0.5 hidden text-[0.58rem] font-bold tracking-[0.12em] text-foreground/60 sm:block">UX DESIGNER & CREATIVE DEVELOPER</span>
+            onClick={() => {
+              navigate("/")
+              window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 50)
+            }}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}>
+            <svg viewBox="0 0 50 32" width="54" height="34" shapeRendering="crispEdges" aria-label="Return to home"
+              role="img">
+              <path d={`${pose.silhouette} M${pose.eye[0]} ${pose.eye[1]}h1v1h-1Z`} fill={FG} fillRule="evenodd" />
+            </svg>
           </button>
         </div>
 

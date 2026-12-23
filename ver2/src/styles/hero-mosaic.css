@@ -1,0 +1,49 @@
+.hero-mosaic-section {
+  background: #fffdf8;
+}
+
+.hero-mosaic-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.green-mosaic-band {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 88px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.green-mosaic-band-top {
+  top: 0;
+}
+
+.green-mosaic-band-bottom {
+  bottom: 0;
+}
+
+.footer-bunny-rest {
+  opacity: 1;
+  animation: footer-bunny-rest 1050ms steps(1, end) infinite;
+}
+
+.footer-bunny-hop {
+  opacity: 0;
+  animation: footer-bunny-hop 1050ms steps(1, end) infinite;
+}
+
+@keyframes footer-bunny-rest {
+  0%, 84% { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+
+@keyframes footer-bunny-hop {
+  0%, 16.66% { opacity: 1; }
+  16.67%, 100% { opacity: 0; }
+}
