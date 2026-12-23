@@ -28,7 +28,7 @@ export default function LetterformExchange() {
           transition={{ duration: 0.6 }}
         >
           <img
-            src="/photos/letterform-poster-mockup.png"
+            src="/photos/letterform-poster-mockup.webp"
             alt="Typographic poster mockup featuring oversized orange and blue letterforms on a pale blue wall."
             className="block h-auto w-full"
           />

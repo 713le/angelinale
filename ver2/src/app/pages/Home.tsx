@@ -148,7 +148,7 @@ const FEATURED: FeaturedProject[] = [
     title: "ACT: Accessibility Collaboration Tool",
     description: "A shared accessibility audit workspace that helps design and engineering teams find barriers before they reach users.",
     tags: ["Oct 2026", "Design for AI", "Accessibility"],
-    image: "/photos/act-mockup.png",
+    image: "/photos/act-mockup.webp",
     href: "https://medium.com/@avl227/act-making-accessibility-audits-more-actionable-c98ed1ca5bcc",
     external: true,
     cursorLabel: "read article",
@@ -157,7 +157,7 @@ const FEATURED: FeaturedProject[] = [
     title: "MATCHA CLOUD",
     description: "A first-time-friendly shop that makes matcha easier to choose.",
     tags: ["Sep 2026", "Mobile e-commerce", "Product design"],
-    image: "/photos/matcha-cloud-mockups.png",
+    image: "/photos/matcha-cloud-mockups.webp",
     href: "https://medium.com/@avl227/matcha-cloud-mobile-e-commerce-0b6b6a21fdd7?postPublishedType=repub",
     external: true,
     cursorLabel: "read article",
@@ -196,8 +196,8 @@ interface GalleryProject {
 
 const GALLERY: GalleryProject[] = [
   { title: "INTERPLAY", sub: "Graphic chapbook design", img: "photos/Chapbook Mockup Inside Pages.jpg", href: "/projects/interplay" },
-  { title: "LETTERFORM EXCHANGE", sub: "Typography and poster design", img: "photos/letterform-poster-mockup.png", href: "/projects/letterform-exchange" },
-    { title: "WICS WEBSITE", sub: "Website redesign for Lehigh WiCS", img: "photos/wics-site-mockup.jpg", href: "https://wics.cse.lehigh.edu/", external: true, cursorLabel: "view website" },
+  { title: "LETTERFORM EXCHANGE", sub: "Typography and poster design", img: "photos/letterform-poster-mockup.webp", href: "/projects/letterform-exchange" },
+    { title: "WICS WEBSITE", sub: "Website redesign for Lehigh WiCS", img: "photos/wics-site-mockup.webp", href: "https://wics.cse.lehigh.edu/", external: true, cursorLabel: "view website" },
   { title: "LAZY LAKE", sub: "P5.js poster", img: "photos/boat-scene.gif", href: "/projects/lazy-lake" },
 
     { title: "INTERACTIVE RECORD PLAYER", sub: "Blender and Unity", img: "photos/recordplayerred.png", href: "/projects/record-player" },
