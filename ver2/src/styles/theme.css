@@ -4,6 +4,8 @@
   --font-size: 16px;
   --background: #fffdf8;
   --foreground: #4d9254;
+  --bunny: #fad2f2;
+  --meadow-ink: #294f35;
 
   --card: #fbf8f2;
   --card-foreground: var(--foreground);
@@ -78,6 +80,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-bunny: var(--bunny);
+  --color-meadow-ink: var(--meadow-ink);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);

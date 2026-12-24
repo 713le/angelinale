@@ -14,6 +14,8 @@ export default function HeroMosaic() {
     let visible = true
     let lastFrame = 0
     let startedAt = performance.now()
+    let dragging = false
+    const editedCells = new Map<string, number>()
 
     const hash = (x: number, y: number) => {
       const value = Math.sin(x * 127.1 + y * 311.7 + 19.19) * 43758.5453
@@ -114,6 +116,33 @@ export default function HeroMosaic() {
           if (intersectsText) {
             ctx.fillStyle = "#fffdf8"
             ctx.fillRect(left, top, cell, cell)
+          } else if (editedCells.has(`${col}:${row}`)) {
+            const paintedAt = editedCells.get(`${col}:${row}`)!
+            const age = now - paintedAt
+
+            if (age < 900) {
+              const pattern = hash(col * 7 + 5, row * 9 + 11)
+              if (pattern < 0.42) {
+                ctx.fillStyle = "#fffdf8"
+                ctx.fillRect(left, top, cell, cell)
+              } else if (pattern < 0.72) {
+                drawCheckerboard(left, top, cell, "#fffdf8", "#fcebf9", col * 2, row * 2)
+              } else {
+                ctx.fillStyle = "#fcebf9"
+                ctx.fillRect(left, top, cell, cell)
+              }
+            } else if (age < 2200) {
+              const fade = (age - 900) / 1300
+              const pattern = hash(col * 7 + 5, row * 9 + 11)
+              if (pattern < 0.55 + fade * 0.25) {
+                ctx.fillStyle = "#fffdf8"
+                ctx.fillRect(left, top, cell, cell)
+              } else {
+                drawCheckerboard(left, top, cell, "#fffdf8", "#fcebf9", col * 2, row * 2)
+              }
+            } else {
+              editedCells.delete(`${col}:${row}`)
+            }
           } else {
             const noise = valueNoise((left + drift) / 76, top / 76)
             const bottomProgress = row / Math.max(1, rows - 1)
@@ -148,6 +177,46 @@ export default function HeroMosaic() {
       if (!reduceMotion) frameId = requestAnimationFrame(draw)
     }
 
+    const paintAtPointer = (event: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect()
+      const localX = event.clientX - rect.left
+      const localY = event.clientY - rect.top
+      const centerCol = Math.floor(localX / 22)
+      const centerRow = Math.floor(localY / 22)
+      const brushRadius = 2
+
+      for (let row = centerRow - brushRadius; row <= centerRow + brushRadius; row++) {
+        for (let col = centerCol - brushRadius; col <= centerCol + brushRadius; col++) {
+          if (col >= 0 && row >= 0 && col < Math.ceil(width / 22) && row < Math.ceil(height / 22)) {
+            editedCells.set(`${col}:${row}`, performance.now())
+          }
+        }
+      }
+    }
+
+    const hero = canvas.closest("#home") as HTMLElement | null
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return
+      dragging = true
+      hero?.setPointerCapture(event.pointerId)
+      paintAtPointer(event)
+      event.preventDefault()
+    }
+    const onPointerMove = (event: PointerEvent) => {
+      if (!dragging) return
+      paintAtPointer(event)
+      event.preventDefault()
+    }
+    const onPointerUp = (event: PointerEvent) => {
+      dragging = false
+      if (hero?.hasPointerCapture(event.pointerId)) hero.releasePointerCapture(event.pointerId)
+    }
+
+    hero?.addEventListener("pointerdown", onPointerDown)
+    hero?.addEventListener("pointermove", onPointerMove)
+    hero?.addEventListener("pointerup", onPointerUp)
+    hero?.addEventListener("pointercancel", onPointerUp)
+
     const resizeObserver = new ResizeObserver(() => {
       cancelAnimationFrame(frameId)
       resize()
@@ -167,6 +236,10 @@ export default function HeroMosaic() {
 
     return () => {
       cancelAnimationFrame(frameId)
+      hero?.removeEventListener("pointerdown", onPointerDown)
+      hero?.removeEventListener("pointermove", onPointerMove)
+      hero?.removeEventListener("pointerup", onPointerUp)
+      hero?.removeEventListener("pointercancel", onPointerUp)
       resizeObserver.disconnect()
       intersectionObserver.disconnect()
     }

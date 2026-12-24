@@ -20,7 +20,7 @@ export default function Root() {
 
   return (
     <>
-      <style>{`@media (pointer: fine) { * { cursor: none !important; } } ::-webkit-scrollbar { display: none; } * { scrollbar-width: none; }`}</style>
+      <style>{`@media (pointer: fine) { * { cursor: none !important; } html[data-bunny-game="true"] *, html[data-bunny-game="true"] { cursor: auto !important; } } ::-webkit-scrollbar { display: none; } * { scrollbar-width: none; }`}</style>
       <div style={{ background: BG, color: FG, fontFamily: MONO, overflowX: "hidden", minHeight: "100vh" }}>
         <Cursor />
         <AnimatePresence>

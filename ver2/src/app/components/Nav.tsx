@@ -45,7 +45,7 @@ export default function Nav({ open, onToggle }: { open: boolean; onToggle: () =>
           <button onClick={onToggle} aria-label={open ? "Close menu" : "Open menu"}
             className="inline-flex size-10 items-center justify-center bg-transparent text-foreground transition-colors hover:bg-accent md:hidden"
             style={{ cursor: "pointer" }}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-7 w-7" aria-hidden="true">
               <path d="M4 7h16" strokeLinecap="round" />
               <path d="M4 12h16" strokeLinecap="round" />
               <path d="M4 17h16" strokeLinecap="round" />

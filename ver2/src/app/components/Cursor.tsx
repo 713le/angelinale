@@ -15,6 +15,7 @@ export default function Cursor() {
   const [projectLabel, setProjectLabel] = useState("view case study")
   const [doodleTool, setDoodleTool] = useState<"pen" | "eraser">("pen")
   const [showCursor, setShowCursor] = useState(false)
+  const [bunnyGame, setBunnyGame] = useState(false)
 
   useEffect(() => {
     if (typeof window === "undefined") return
@@ -54,6 +55,7 @@ export default function Cursor() {
     const syncDoodleTool = () => {
       setDoodleTool(document.documentElement.dataset.doodleTool === "eraser" ? "eraser" : "pen")
     }
+    const syncBunnyGame = () => setBunnyGame(document.documentElement.dataset.bunnyGame === "true")
     const tick = () => {
       if (document.documentElement.dataset.doodle === "true") {
         lagged.current = { ...mouse.current }
@@ -69,12 +71,15 @@ export default function Cursor() {
     document.addEventListener("mouseover", onOver)
     document.addEventListener("mouseleave", () => setShow(false))
     window.addEventListener("doodletoolchange", syncDoodleTool)
+    window.addEventListener("bunnygamechange", syncBunnyGame)
+    syncBunnyGame()
     raf.current = window.requestAnimationFrame(tick)
     return () => {
       media.removeEventListener("change", updatePointerSupport)
       document.removeEventListener("pointermove", onMove)
       document.removeEventListener("mouseover", onOver)
       window.removeEventListener("doodletoolchange", syncDoodleTool)
+      window.removeEventListener("bunnygamechange", syncBunnyGame)
       if (raf.current !== null) cancelAnimationFrame(raf.current)
     }
   }, [])
@@ -86,7 +91,7 @@ export default function Cursor() {
   const isDoodleEraser = isDoodle && doodleTool === "eraser"
   const pillLabel = projectLabel
 
-  if (!showCursor) return null
+  if (!showCursor || bunnyGame) return null
 
   return (
     <div ref={cursorRef} className="fixed top-0 left-0 z-[9999] pointer-events-none"

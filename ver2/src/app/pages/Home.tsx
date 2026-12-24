@@ -284,9 +284,6 @@ function projectCardContent(p: FeaturedProject, i: number, hov: boolean) {
         <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden bg-[#efe7db]">
           <img src={p.image} alt={`${p.title} project`} loading="lazy"
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-          <span className="absolute left-0 top-0 bg-accent px-3 py-2 text-xs font-bold">
-            {String(i + 1).padStart(2, "0")} / {String(FEATURED.length).padStart(2, "0")}
-          </span>
           <span className="absolute bottom-3 right-3 inline-flex size-10 items-center justify-center bg-accent text-foreground transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
             <ArrowUpRight aria-hidden="true" size={19} strokeWidth={2.5} />
           </span>
@@ -428,12 +425,12 @@ function About() {
       <GreenMosaicBand position="top" />
       <GreenMosaicBand position="bottom" />
       <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end md:mb-20">
-        <Title color={BG}>In brief</Title>
-        <p className="text-sm font-bold uppercase tracking-[0.12em]" style={{ color: "color-mix(in srgb, var(--background) 100%, transparent)" }}>About Me</p>
+        <Title color={BG}>About Me</Title>
+        {/* <p className="text-sm font-bold uppercase tracking-[0.12em]" style={{ color: "color-mix(in srgb, var(--background) 100%, transparent)" }}>About Me</p> */}
       </div>
-      <div ref={ref as React.RefObject<HTMLDivElement>} className="grid grid-cols-1 items-start gap-10 md:grid-cols-[1fr_0.9fr] md:gap-16">
+      <div ref={ref as React.RefObject<HTMLDivElement>} className="grid grid-cols-1 items-start gap-12 md:grid-cols-[1fr_1.05fr] md:gap-16">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={vis ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.55 }}>
-          <p className="mb-8 text-lg leading-[1.65] md:text-2xl" style={{ fontFamily: MONO, color: BG }}>
+          <p className="mb-8 text-base leading-[1.65] md:text-lg" style={{ fontFamily: MONO, color: BG }}>
             I am currently a senior at Lehigh University, pursuing a Bachelor of Science in Computer Science with a minor in Graphic Design. I&apos;ve interned as a UX Designer and Researcher at{" "}
             <span className="bg-accent px-1 text-foreground"><CompanyLink href="https://www.dt-house.com/">DT House</CompanyLink></span> and a UX Designer and Web Developer at{" "}
             <span className="bg-accent px-1 text-foreground"><CompanyLink href="https://ainatechnologies.com/">AINA Technologies</CompanyLink></span>. I also volunteer as a Designer with{" "}
@@ -456,15 +453,63 @@ function About() {
             ))}
           </div>
           <p className="max-w-xl text-base leading-[1.7] text-background/80 md:text-lg">
-            In my free time, I love exploring new design tools, making my way through all the national parks, and playing (way too much) Roblox with my friends!
+            In my free time, you can find me exploring new design tools, rating a new restaurant on Beli, hiking at a national park, or trying out new matcha concoctions.
           </p>
         </motion.div>
-        <motion.figure className="relative m-0" initial={{ opacity: 0, x: 20 }} animate={vis ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.55, delay: 0.12 }}>
-          <div className="overflow-hidden border-2 border-foreground bg-[#efe7db]">
-            <img src="/photos/about-me.jpg" alt="AI.NA Technologies campaign in Times Square" loading="lazy" className="aspect-[4/5] w-full object-cover md:aspect-[5/6]" />
+        <motion.div
+          className="mx-auto grid w-full max-w-[620px] grid-cols-[1.12fr_0.88fr] items-start gap-3 sm:gap-5"
+          initial={{ opacity: 0, x: 20 }}
+          animate={vis ? { opacity: 1, x: 0 } : {}}
+          transition={{ duration: 0.55, delay: 0.12 }}
+        >
+          <div className="flex flex-col gap-3 sm:gap-5">
+            <motion.figure
+              className="group relative m-0"
+              whileHover={{ scale: 1.015 }}
+              transition={{ type: "spring", stiffness: 260, damping: 18 }}
+            >
+              <img src="/photos/about-me.webp" alt="Portrait of Angelina" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              <figcaption className="absolute inset-x-0 bottom-0 translate-y-2 bg-foreground/90 px-3 py-2 text-xs font-normal leading-snug text-background opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+                Mama I made it to the NASDAQ tower in Times Square!
+              </figcaption>
+            </motion.figure>
+
+            <motion.figure
+              className="group relative m-0 ml-auto w-[82%]"
+              whileHover={{ scale: 1.025 }}
+              transition={{ type: "spring", stiffness: 260, damping: 18 }}
+            >
+              <img src="/photos/about-me-4.webp" alt="Angelina in the city" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+              <figcaption className="absolute inset-x-0 bottom-0 translate-y-2 bg-foreground/90 px-3 py-2 text-xs font-normal leading-snug text-background opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+                This summer I went to San Antonio :)
+              </figcaption>
+            </motion.figure>
           </div>
-          <figcaption className="mt-3 border-t-2 border-foreground pt-2 text-xs font-bold uppercase tracking-wide">New York, NY / <span className="bg-accent px-1 text-foreground"><CompanyLink href="https://ainatechnologies.com/">AINA Technologies</CompanyLink></span></figcaption>
-        </motion.figure>
+
+          <div className="flex flex-col gap-3 pt-10 sm:gap-5 sm:pt-16">
+            <motion.figure
+              className="group relative m-0 w-[88%]"
+              whileHover={{ scale: 1.025 }}
+              transition={{ type: "spring", stiffness: 260, damping: 18 }}
+            >
+              <img src="/photos/about-me-2.webp" alt="Angelina outdoors" loading="lazy" className="aspect-[3/4] w-full object-cover" />
+              <figcaption className="absolute inset-x-0 bottom-0 translate-y-2 bg-foreground/90 px-3 py-2 text-xs font-normal leading-snug text-background opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+                One of my favorite places in the world: Cat Cat Village, Vietnam
+              </figcaption>
+            </motion.figure>
+
+            <motion.figure
+              className="group relative m-0 w-full sm:w-[108%]"
+              whileHover={{ scale: 1.015 }}
+              transition={{ type: "spring", stiffness: 260, damping: 18 }}
+            >
+              <img src="/photos/about-me-3.webp" alt="Angelina outside" loading="lazy" className="aspect-square w-full object-cover" />
+              <figcaption className="absolute inset-x-0 bottom-0 translate-y-2 bg-foreground/90 px-3 py-2 text-xs font-normal leading-snug text-background opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+                Never not drinking matcha
+              </figcaption>
+            </motion.figure>
+          </div>
+        </motion.div>
       </div>
     </section>
   )
@@ -571,7 +616,7 @@ function Experience() {
       <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end md:mb-16">
         <Title>Experience</Title>
         <a href="resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-3 border-2 border-foreground bg-accent px-5 py-3 text-sm font-bold uppercase text-foreground transition-transform hover:-translate-y-1 hover:text-foreground">
-          Full résumé <ArrowUpRight size={18} aria-hidden="true" />
+          Full resume <ArrowUpRight size={18} aria-hidden="true" />
         </a>
       </div>
       <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
