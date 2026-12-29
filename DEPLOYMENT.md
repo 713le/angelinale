@@ -22,7 +22,7 @@ Until the Pages source is confirmed to use GitHub Actions exclusively, update bo
 3. Sync the generated app to the repository-root Pages site:
    - Copy the current `ver2/dist/assets/index-*.js` and `index-*.css` bundles to root `assets/`.
    - Update root `index.html` to reference the exact JS and CSS filenames listed by `ver2/dist/index.html`.
-   - Preserve the root favicon link (`/assets/favicon.ico`). The current Vite index template does not emit that link.
+   - Preserve the root favicon link (`/assets/favicon.png?v=20261229`). The current Vite index template does not emit that link.
    - Copy required files from `ver2/dist/photos/` into root `photos/`.
    - Keep root `CNAME` set to `angelinale.dev`.
 4. Check the artifacts before committing:
